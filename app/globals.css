@@ -1540,6 +1540,76 @@ footer > span {
   text-align: right;
 }
 
+
+/* Месенджери: шапка, блок контактів, мобільна панель
+   ========================================================================== */
+.messenger-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.header-contacts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header-messenger {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  color: white;
+  transition: background 0.2s, border-color 0.2s;
+}
+.header-viber:hover,
+.header-viber:focus-visible {
+  background: #7360f2;
+  border-color: #7360f2;
+}
+.header-telegram:hover,
+.header-telegram:focus-visible {
+  background: #229ed9;
+  border-color: #229ed9;
+}
+.contact-details .contact-messengers > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+.contact-details .messenger-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  transition: filter 0.2s, transform 0.2s;
+}
+.messenger-viber {
+  background: #7360f2;
+}
+.messenger-telegram {
+  background: #229ed9;
+}
+.contact-details .messenger-button:hover,
+.contact-details .messenger-button:focus-visible {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+.mobile-contact-bar {
+  display: none;
+}
+
 /* 16. Кнопка «нагору» (BackToTop; клас is-visible додає компонент)
    ========================================================================== */
 .back-to-top {
@@ -1880,10 +1950,54 @@ footer > span {
     margin: 0;
   }
 
-  /* Кнопка «нагору» */
+  /* Месенджери: у шапці лише телефон, решта — у нижній панелі */
+  .header-messenger {
+    display: none;
+  }
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .mobile-contact-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 950;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 8px;
+    padding: 8px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    background: rgba(19, 22, 19, 0.94);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .mobile-contact-bar a {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .mobile-contact-bar .mobile-contact-call {
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .mobile-contact-viber {
+    background: #7360f2;
+  }
+  .mobile-contact-telegram {
+    background: #229ed9;
+  }
+  .lightbox-open .mobile-contact-bar {
+    display: none;
+  }
+
+  /* Кнопка «нагору» — над мобільною панеллю */
   .back-to-top {
     right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
+    bottom: calc(76px + env(safe-area-inset-bottom));
     width: 44px;
     height: 44px;
   }

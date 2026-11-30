@@ -1,5 +1,6 @@
 import BrandLogo from "./BrandLogo";
-import { PHONE_DISPLAY, PHONE_HREF } from "../lib/site";
+import { PHONE_DISPLAY, PHONE_HREF, TELEGRAM_HREF, VIBER_HREF } from "../lib/site";
+import { TelegramIcon, ViberIcon } from "./MessengerIcons";
 
 export default function Header() {
   return (
@@ -19,6 +20,13 @@ export default function Header() {
        Контакти
       </a>
      </nav>
+     <div className="header-contacts">
+     <a aria-label="Написати у Viber" className="header-messenger header-viber" href={VIBER_HREF}>
+      <ViberIcon />
+     </a>
+     <a aria-label="Написати в Telegram" className="header-messenger header-telegram" href={TELEGRAM_HREF} rel="noopener" target="_blank">
+      <TelegramIcon />
+     </a>
      <a className="header-phone" href={PHONE_HREF}>
       <span className="phone">
        {PHONE_DISPLAY}
@@ -26,6 +34,7 @@ export default function Header() {
       {/* <span aria-hidden="true" className="phone-dot">
       </span> */}
      </a>
+     </div>
     </header>
   );
 }

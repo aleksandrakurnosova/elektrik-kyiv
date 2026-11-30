@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { formatPhoneInput, LIMITS, validateContact } from "../lib/contact";
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from "../lib/site";
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, TELEGRAM_HREF, VIBER_HREF } from "../lib/site";
+import { TelegramIcon, ViberIcon } from "./MessengerIcons";
 import Turnstile from "./Turnstile";
 
 const COOLDOWN_MS = 60 * 1000;
@@ -181,6 +182,24 @@ export default function Contact() {
             <small>ТЕЛЕФОН</small>
             <strong>{PHONE_DISPLAY}</strong>
           </a>
+          <div className="contact-messengers">
+            <small>МЕСЕНДЖЕРИ</small>
+            <span>
+              <a className="messenger-button messenger-viber" href={VIBER_HREF}>
+                <ViberIcon />
+                Viber
+              </a>
+              <a
+                className="messenger-button messenger-telegram"
+                href={TELEGRAM_HREF}
+                rel="noopener"
+                target="_blank"
+              >
+                <TelegramIcon />
+                Telegram
+              </a>
+            </span>
+          </div>
           <a href={`mailto:${EMAIL}`}>
             <small>EMAIL</small>
             <strong>{EMAIL}</strong>

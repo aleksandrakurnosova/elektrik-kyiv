@@ -12,7 +12,8 @@ import Faq, { faqItems } from "../components/Faq";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import BackToTop from "../components/BackToTop";
-import { BRAND, EMAIL, PHONE_E164, SEO_DESCRIPTION, SITE_URL } from "../lib/site";
+import MobileContactBar from "../components/MobileContactBar";
+import { BRAND, EMAIL, PHONE_E164, SEO_DESCRIPTION, SITE_URL, TELEGRAM_HREF } from "../lib/site";
 
 const services = [
   {
@@ -57,6 +58,7 @@ const jsonLd = {
       url: `${SITE_URL}/`,
       telephone: PHONE_E164,
       email: EMAIL,
+      sameAs: [TELEGRAM_HREF],
       image: `${SITE_URL}/images/og-image.jpg`,
       logo: `${SITE_URL}/images/logo.png`,
       address: {
@@ -136,6 +138,7 @@ export default function Home() {
         <Footer />
       </main>
       <BackToTop />
+      <MobileContactBar />
     </>
   );
 }
