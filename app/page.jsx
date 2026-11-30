@@ -12,7 +12,7 @@ import Faq, { faqItems } from "../components/Faq";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import BackToTop from "../components/BackToTop";
-import MobileContactBar from "../components/MobileContactBar";
+import FloatingMessengers from "../components/FloatingMessengers";
 import { BRAND, EMAIL, PHONE_E164, SEO_DESCRIPTION, SITE_URL, TELEGRAM_HREF } from "../lib/site";
 
 const services = [
@@ -138,7 +138,7 @@ export default function Home() {
         <Footer />
       </main>
       <BackToTop />
-      <MobileContactBar />
+      <FloatingMessengers />
     </>
   );
 }
